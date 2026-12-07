@@ -151,11 +151,12 @@ Already deployed to Firebase project **`oral-cancer-densenet201`**
 - https://oral-cancer-densenet201.web.app
 - https://oral-cancer-densenet201.firebaseapp.com
 
-`API_BASE` in `frontend/public/config.js` currently points at
-`https://oral-cancer-gateway.onrender.com`, which is the URL Render assigns to
-the blueprint service of that name. **Until the Render service is live the site
-loads but reports that it cannot reach the API.** If Render gives the service a
-different URL, either edit `config.js` and redeploy, or test without a redeploy:
+`API_BASE` in `frontend/public/config.js` points at the deployed gateway,
+**https://oral-cancer-gateway.onrender.com** (Render service
+`srv-dcbg7qu1egvs73f7vpq0`, dashboard
+https://dashboard.render.com/web/srv-dcbg7qu1egvs73f7vpq0), so no change is
+needed for normal operation. If the service is ever renamed, either edit
+`config.js` and redeploy, or test without a redeploy:
 
 ```
 https://oral-cancer-densenet201.web.app/?api=https://your-service.onrender.com
