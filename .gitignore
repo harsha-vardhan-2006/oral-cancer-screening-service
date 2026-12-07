@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets / local config
+backend/.env
+.env
+
+# Scratch artifacts from local testing
+_cells.txt
+_*.log
+.kaggle-weights/
+.kaggle/
+.kaggle-uploads*/
+
+# Node / Firebase
+node_modules/
+.firebase/
+firebase-debug.log
+
+# Checkpoints are distributed through Kaggle, not git
+*.pth
+*.pt
+*.ckpt

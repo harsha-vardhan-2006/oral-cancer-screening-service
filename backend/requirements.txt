@@ -1,0 +1,8 @@
+fastapi>=0.110,<1.0
+uvicorn[standard]>=0.27,<1.0
+python-multipart>=0.0.9
+pillow>=10.0
+# kaggle 2.x drives kernels push/status/output. It imports `six` without
+# declaring it, so pin it explicitly or the service fails on import.
+kaggle>=2.2.5,<3.0
+six>=1.16

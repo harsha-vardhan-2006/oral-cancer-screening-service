@@ -1,0 +1,39 @@
+# Render blueprint: static frontend is on Firebase, this is only the API.
+# Deploy with: Render Dashboard -> New -> Blueprint, or `render blueprint launch`.
+services:
+  - type: web
+    name: oral-cancer-gateway
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: KAGGLE_USERNAME
+        sync: false
+      - key: KAGGLE_KEY
+        sync: false
+      - key: KAGGLE_API_TOKEN
+        sync: false
+      - key: KAGGLE_WEIGHTS_DATASET
+        value: dark240706/oral-cancer-densenet201-weights
+      - key: KAGGLE_KERNEL_SLUG
+        value: oral-cancer-densenet201-inference
+      - key: HISTO_WEIGHTS_FILE
+        value: model_proposed_histo_s3.pt
+      - key: SMARTOM_WEIGHTS_FILE
+        value: model_proposed_smartom_s3.pt
+      - key: HISTO_THRESHOLD
+        value: "0.47"
+      - key: SMARTOM_THRESHOLD
+        value: "0.62"
+      - key: SMARTOM_UNSHARP
+        value: "0"
+      # Firebase Hosting origins created for this app (add a custom domain here too).
+      - key: ALLOWED_ORIGINS
+        value: https://oral-cancer-densenet201.web.app,https://oral-cancer-densenet201.firebaseapp.com

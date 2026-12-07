@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oral Cancer Screening — DenseNet201</title>
+  <meta name="description" content="Research demo: DenseNet201 oral cancer screening on histopathology and SMART-OM images, running on a Kaggle GPU on demand." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c2.5 0 4 1.5 4 4v10c0 2.5-1.5 4-4 4s-4-1.5-4-4V7c0-2.5 1.5-4 4-4Z" />
+            <path d="M8 11h8M9.5 7.5h5" />
+          </svg>
+        </div>
+        <div>
+          <h1>Oral Cancer Screening</h1>
+          <p>DenseNet201 · histopathology &amp; SMART-OM · on-demand Kaggle GPU</p>
+        </div>
+      </div>
+      <div class="status-pill" id="backendStatus" data-state="checking">
+        <span class="dot"></span><span id="backendStatusText">Checking backend…</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card upload-card">
+        <div class="card-head">
+          <h2>1 · Choose what you are uploading</h2>
+        </div>
+
+        <div class="mode-grid" role="radiogroup" aria-label="Model selection">
+          <button class="mode" data-mode="both" role="radio" aria-checked="true">
+            <span class="mode-title">Both models</span>
+            <span class="mode-note">One GPU run, two results</span>
+          </button>
+          <button class="mode" data-mode="smartom" role="radio" aria-checked="false">
+            <span class="mode-title">Clinical photo</span>
+            <span class="mode-note">SMART-OM (camera / phone)</span>
+          </button>
+          <button class="mode" data-mode="histo" role="radio" aria-checked="false">
+            <span class="mode-title">Histopathology</span>
+            <span class="mode-note">Microscope slide patch</span>
+          </button>
+        </div>
+
+        <div class="card-head">
+          <h2>2 · Upload an image</h2>
+        </div>
+
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <input type="file" id="fileInput" accept="image/*" hidden />
+          <div class="dropzone-inner" id="dropzoneEmpty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 16V4m0 0L7 9m5-5 5 5" />
+              <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <strong>Drop an image here or click to browse</strong>
+            <span>JPG, PNG or TIFF · resized to 384 px before inference</span>
+          </div>
+          <div class="preview" id="preview" hidden>
+            <img id="previewImage" alt="Selected image preview" />
+            <div class="preview-meta">
+              <span id="previewName">—</span>
+              <span id="previewSize">—</span>
+            </div>
+          </div>
+        </label>
+
+        <div class="actions">
+          <button class="primary" id="analyzeBtn" disabled>
+            <span class="btn-label">Run analysis</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button class="ghost" id="resetBtn" hidden>Clear</button>
+        </div>
+        <p class="hint" id="actionHint">The GPU starts only when you press Run analysis, so idle time costs no quota.</p>
+
+        <div class="progress" id="progress" hidden>
+          <ol class="steps" id="steps">
+            <li data-step="0"><span>Upload</span></li>
+            <li data-step="1"><span>Kaggle queue</span></li>
+            <li data-step="2"><span>GPU inference</span></li>
+            <li data-step="3"><span>Result</span></li>
+          </ol>
+          <p class="progress-line"><span id="stageLabel">Starting…</span> <span class="mono" id="elapsed">0s</span></p>
+          <p class="progress-note" id="stageNote"></p>
+        </div>
+
+        <div class="alert" id="errorBox" hidden>
+          <strong>Something went wrong</strong>
+          <pre id="errorText"></pre>
+        </div>
+      </section>
+
+      <section class="results" id="results" aria-live="polite">
+        <div class="card empty" id="resultsEmpty">
+          <div class="empty-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="m16 16 4.5 4.5" />
+            </svg>
+          </div>
+          <h2>No analysis yet</h2>
+          <p>Results appear here with the probability from each model, the decision threshold used, and the checkpoint that produced it.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <strong>Research demonstration only.</strong> This tool is not a medical device and must not be used for
+        diagnosis or treatment decisions. Any “suspicious” result requires review by a qualified clinician.
+      </p>
+      <p class="footer-meta">
+        <a id="kaggleLink" href="#" target="_blank" rel="noopener noreferrer">View the Kaggle kernel</a>
+        <span id="queueMeta"></span>
+      </p>
+    </footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
